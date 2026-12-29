@@ -30,8 +30,13 @@
 | Qué | Dónde | Resultado |
 |---|---|---|
 | Pruebas del núcleo | Ubuntu 24.04 | Correctas |
+| Pruebas del núcleo, con VSS y archivos en uso | Windows Server 2025 (compilación 26100), GitHub Actions | Correctas |
+| Instalador, servicio, restauración y desinstalación | Windows Server 2025, GitHub Actions | Correctos |
+| Paquete .deb, servicio y restauración | Ubuntu 24.04, GitHub Actions | Correctos |
+| Interfaz WPF: capturas, nombres y orden en UI Automation | Windows Server 2025, GitHub Actions | Correcta |
+| Crear y quitar la entrada de arranque de Windows, sin reiniciar | Windows Server 2025, GitHub Actions | Correcto |
 | Restauración en el arranque, programada y con menú, con `/home` en otra partición | QEMU, kernel 6.8 | Correcta |
 | Interfaz Swing: capturas y árbol AT-SPI | Ubuntu 24.04, Xvfb | Correcta |
 | Lectores de pantalla en uso real (NVDA, Narrador, Orca) | | [PENDIENTE] |
 | Menú de GRUB en un equipo real | | [PENDIENTE] |
-| Restauración en el arranque de Windows | | [PENDIENTE] |
+| Restauración en el arranque de Windows (arrancar y restaurar) | | [PENDIENTE] |

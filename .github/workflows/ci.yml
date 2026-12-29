@@ -47,7 +47,6 @@ jobs:
       - run: choco install innosetup -y --no-progress
       - run: packaging/windows/build.ps1
       - run: packaging/windows/smoke.ps1
-        env: { SHOT_LOG: 1 }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: windows, path: "dist/*.exe\ndist/capturas" }

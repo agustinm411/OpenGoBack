@@ -29,7 +29,6 @@ $A = [Windows.Automation.AutomationElement]; $T = [Windows.Automation.TreeScope]
 function Shot($n) {
     $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object Drawing.Bitmap $b.Width, $b.Height
     [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $b.Size); $i.Save("$PWD\$shots\$n.png")
-    if ($env:SHOT_LOG) { $i.Save("$env:TEMP\s.jpg", [Drawing.Imaging.ImageFormat]::Jpeg); Write-Host "JPG $n $([Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:TEMP\s.jpg")))" }
 }
 $ui = Start-Process "$app\OpenGoBackUI.exe" -PassThru
 $win = $null
