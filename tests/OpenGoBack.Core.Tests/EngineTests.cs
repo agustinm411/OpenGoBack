@@ -233,6 +233,7 @@ public sealed class EngineTests
     {
         W("d/informe.txt", "1"); W("d/otro", "1"); var s1 = Snap();
         W("d/informe.txt", "22"); File.Delete(P("d/otro")); W("d/nuevo", "1"); var s2 = Snap();
+        Assert.AreEqual(3, s2.Changes);
         Assert.AreEqual(_root, _r.ListFiles(s1.Id, "").Single().Path);
         CollectionAssert.AreEqual(new[] { "informe.txt", "otro" }, _r.ListFiles(s1.Id, P("d")).Select(f => f.Name).ToArray());
         Assert.HasCount(1, _r.Search(s2.Id, "INFORME"));

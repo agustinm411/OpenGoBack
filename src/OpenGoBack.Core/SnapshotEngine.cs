@@ -24,7 +24,7 @@ public sealed class SnapshotEngine(Repository repo, PathMap? map = null)
         public readonly List<SkippedItem> Skipped = [];
         public readonly HashSet<string> Unread = new(PathRules.Comparer);
         public long Files, Bytes, Added, SinceSpaceCheck;
-        public int MinFree;
+        public int MinFree, Deleted;
         public DateTime LastReport;
     }
 
@@ -61,9 +61,10 @@ public sealed class SnapshotEngine(Repository repo, PathMap? map = null)
                 // Lo que no se pudo leer conserva su última versión conocida.
                 if (UnderAny(e.Path, scan.Unread)) { if (e.Meta.Type == 'f') { scan.Files++; scan.Bytes += e.Meta.Size; } continue; }
                 scan.Close.Add(e.Id);
+                scan.Deleted++;
             }
 
-            int changes = scan.New.Count(e => e.Meta.Type != 'd') + scan.Close.Count;
+            int changes = scan.New.Count(e => e.Meta.Type != 'd') + scan.Deleted;
             if (skipUnchanged && scan.New.Count == 0 && scan.Close.Count == 0 && repo.Db.Scalar("SELECT count(*) FROM snapshots") > 0)
             {
                 repo.Store.CommitPending(); // bloques dañados que se volvieron a guardar
