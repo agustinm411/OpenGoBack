@@ -10,18 +10,18 @@ if ($p.ExitCode) { throw "Instalador: $($p.ExitCode)" }
 $app = "$env:ProgramFiles\OpenGoBack"; $cli = "$app\opengoback.exe"
 Start-Sleep 3
 if ((Get-Service OpenGoBack).Status -ne 'Running') { throw 'El servicio no está en ejecución' }
-function Cli { & $cli --lang es @args; if ($LASTEXITCODE) { throw "opengoback $args -> $LASTEXITCODE" } }
+function Invoke-Ogb { & $cli --lang es @args; if ($LASTEXITCODE) { throw "opengoback $args -> $LASTEXITCODE" } }
 
 # La captura automática inicial de C:\Users es grande: se detiene el servicio y se usa una carpeta de prueba.
 Stop-Service OpenGoBack
 $demo = 'C:\OGB-Prueba'; New-Item -ItemType Directory "$demo\Documentos" -Force | Out-Null
 Set-Content "$demo\Documentos\informe.txt" 'versión 1'
-Cli config roots $demo; Cli create Antes de actualizar
+Invoke-Ogb config roots $demo; Invoke-Ogb create Antes de actualizar
 Set-Content "$demo\Documentos\informe.txt" 'versión 2'; Set-Content "$demo\nuevo.txt" 'x'
-Cli create Después de actualizar
+Invoke-Ogb create Después de actualizar
 Start-Service OpenGoBack; Start-Sleep 4
 Set-Content "$demo\Documentos\informe.txt" 'versión 3'; Start-Sleep 5
-Cli status; Cli changes; Cli log; Cli verify
+Invoke-Ogb status; Invoke-Ogb changes; Invoke-Ogb log; Invoke-Ogb verify
 if (-not (& $cli changes informe)) { throw 'El servicio no registró el cambio' }
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
@@ -29,6 +29,7 @@ $A = [Windows.Automation.AutomationElement]; $T = [Windows.Automation.TreeScope]
 function Shot($n) {
     $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object Drawing.Bitmap $b.Width, $b.Height
     [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $b.Size); $i.Save("$PWD\$shots\$n.png")
+    if ($env:SHOT_LOG) { $i.Save("$env:TEMP\s.jpg", [Drawing.Imaging.ImageFormat]::Jpeg); Write-Host "JPG $n $([Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:TEMP\s.jpg")))" }
 }
 $ui = Start-Process "$app\OpenGoBackUI.exe" -PassThru
 $win = $null
@@ -64,7 +65,7 @@ if (-not (Get-Process -Id $ui.Id -ErrorAction SilentlyContinue)) { throw 'La int
 Stop-Process -Id $ui.Id
 
 Stop-Service OpenGoBack
-Cli restore 1 --yes
+Invoke-Ogb restore 1 --yes
 if ((Get-Content "$demo\Documentos\informe.txt") -ne 'versión 1' -or (Test-Path "$demo\nuevo.txt")) { throw 'La restauración no dejó el estado esperado' }
 if ($unnamed) { throw "$unnamed controles sin nombre accesible" }
 
