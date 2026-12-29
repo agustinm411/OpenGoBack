@@ -45,9 +45,9 @@ $kinds = 'button', 'edit', 'combo box', 'check box', 'list', 'list view', 'tab i
 $unnamed = 0
 $tabs = $win.FindAll($T::Descendants, (New-Object Windows.Automation.PropertyCondition $A::ControlTypeProperty, ([Windows.Automation.ControlType]::TabItem)))
 if ($tabs.Count -ne 4) { Shot 'error'; throw "Pestañas: $($tabs.Count)" }
-foreach ($t in $tabs) {
-    $t.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep 2
-    Write-Host "== $($t.Current.Name)"; Shot "pestana-$([array]::IndexOf(@($tabs), $t))"
+foreach ($tab in $tabs) {
+    $tab.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep 2
+    Write-Host "== $($tab.Current.Name)"; Shot "pestana-$([array]::IndexOf(@($tabs), $tab))"
     foreach ($e in $win.FindAll($T::Descendants, [Windows.Automation.Condition]::TrueCondition)) {
         $c = $e.Current
         if ($c.IsKeyboardFocusable -and $c.IsEnabled) {
