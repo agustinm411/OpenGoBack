@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/OpenGoBack.Core/OpenGoBack.Core.csproj" />
+  <Project Path="src/OpenGoBack.Cli/OpenGoBack.Cli.csproj" />
+  <Project Path="src/OpenGoBack.Windows/OpenGoBack.Windows.csproj" />
+  <Project Path="tests/OpenGoBack.Core.Tests/OpenGoBack.Core.Tests.csproj" />
+</Solution>
