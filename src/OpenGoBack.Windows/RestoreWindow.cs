@@ -33,9 +33,7 @@ internal static class RestoreWindow
         var top = new StackPanel { Children = { summary } };
         var bottom = new StackPanel { Children = { more } };
         if (o.Target == null) { bottom.Children.Add(mirror); bottom.Children.Add(safety); }
-        var body = new DockPanel();
-        DockPanel.SetDock(top, Dock.Top); DockPanel.SetDock(bottom, Dock.Bottom);
-        body.Children.Add(top); body.Children.Add(bottom); body.Children.Add(list);
+        var body = Dialogs.Stack(top, list, bottom);
         var w = Dialogs.Frame(owner, title, body, 800, 580, out var buttons);
         w.MinHeight = 420;
 

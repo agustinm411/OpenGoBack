@@ -16,7 +16,7 @@ function Invoke-Ogb { & $cli --lang es @args; if ($LASTEXITCODE) { throw "opengo
 Stop-Service OpenGoBack
 $demo = 'C:\OGB-Prueba'; New-Item -ItemType Directory "$demo\Documentos" -Force | Out-Null
 Set-Content "$demo\Documentos\informe.txt" 'versión 1'
-Invoke-Ogb config roots $demo; Invoke-Ogb create Antes de actualizar
+Invoke-Ogb config language es | Out-Null; Invoke-Ogb config roots $demo; Invoke-Ogb create Antes de actualizar
 Set-Content "$demo\Documentos\informe.txt" 'versión 2'; Set-Content "$demo\nuevo.txt" 'x'
 Invoke-Ogb create Después de actualizar
 Start-Service OpenGoBack; Start-Sleep 4
@@ -61,6 +61,12 @@ $tabs[0].GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).S
 $items = $win.FindAll($T::Descendants, (New-Object Windows.Automation.PropertyCondition $A::ClassNameProperty, 'ListViewItem'))
 $items[$items.Count - 1].GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
 [Windows.Forms.SendKeys]::SendWait('%v'); Start-Sleep 4; Shot 'restaurar'
+$dlg = $win.FindFirst($T::Children, (New-Object Windows.Automation.PropertyCondition $A::ControlTypeProperty, ([Windows.Automation.ControlType]::Window)))
+if (-not $dlg -or $dlg.Current.Name -notlike 'Volver al punto 1*') { throw 'No se abrió la ventana de restauración' }
+Write-Host "== $($dlg.Current.Name)"
+foreach ($e in $dlg.FindAll($T::Descendants, [Windows.Automation.Condition]::TrueCondition)) {
+    if ($e.Current.IsKeyboardFocusable) { Write-Host "  $($e.Current.LocalizedControlType): $($e.Current.Name)" }
+}
 if (-not (Get-Process -Id $ui.Id -ErrorAction SilentlyContinue)) { throw 'La interfaz se cerró' }
 Stop-Process -Id $ui.Id
 
@@ -68,6 +74,12 @@ Stop-Service OpenGoBack
 Invoke-Ogb restore 1 --yes
 if ((Get-Content "$demo\Documentos\informe.txt") -ne 'versión 1' -or (Test-Path "$demo\nuevo.txt")) { throw 'La restauración no dejó el estado esperado' }
 if ($unnamed) { throw "$unnamed controles sin nombre accesible" }
+
+# Entorno de arranque: solo comprueba que se cree y se quite la entrada; reiniciar no es posible en CI.
+& $cli --lang es boot-install
+if ($LASTEXITCODE) { Write-Warning 'La recuperación en el arranque no se pudo instalar en este equipo' }
+else { bcdedit /enum all | Select-String -Context 2, 12 'OpenGoBack'; & "$app\recovery\install-recovery.ps1" -Remove
+    if (bcdedit /enum all | Select-String 'OpenGoBack') { throw 'Quedó la entrada de arranque' } }
 
 # Desinstalación: quita el servicio y conserva los puntos.
 Start-Process "$app\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait; Start-Sleep 3

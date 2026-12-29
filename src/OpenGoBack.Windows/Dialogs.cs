@@ -41,16 +41,26 @@ internal static class Dialogs
         return b;
     }
 
+    /// <summary>Tres filas: superior, central (ocupa lo que sobra) e inferior.</summary>
+    public static Grid Stack(UIElement? top, UIElement middle, UIElement bottom)
+    {
+        var g = new Grid();
+        foreach (var h in new[] { GridLength.Auto, new GridLength(1, GridUnitType.Star), GridLength.Auto }) g.RowDefinitions.Add(new RowDefinition { Height = h });
+        if (top != null) g.Children.Add(top);
+        Grid.SetRow(middle, 1); g.Children.Add(middle);
+        Grid.SetRow(bottom, 2); g.Children.Add(bottom);
+        return g;
+    }
+
     public static Window Frame(Window? owner, string title, UIElement body, double w, double h, out WrapPanel buttons)
     {
-        var dock = new DockPanel { Margin = new(16) };
+        // El orden de los hijos es el orden de tabulación y de lectura: primero el contenido, después los botones.
         buttons = new WrapPanel();
-        DockPanel.SetDock(buttons, Dock.Bottom);
-        dock.Children.Add(buttons);
-        dock.Children.Add(body);
+        var grid = Stack(null, body, buttons);
+        grid.Margin = new(16);
         var win = new Window
         {
-            Title = title, Content = dock, Width = w, Height = h, MinWidth = Math.Min(w, 420), MinHeight = Math.Min(h, 200), ShowInTaskbar = false,
+            Title = title, Content = grid, Width = w, Height = h, MinWidth = Math.Min(w, 420), MinHeight = Math.Min(h, 200), ShowInTaskbar = false,
             WindowStartupLocation = owner is { IsLoaded: true } ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen,
         };
         if (owner is { IsLoaded: true }) win.Owner = owner;

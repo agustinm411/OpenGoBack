@@ -27,9 +27,11 @@
     <TabControl x:Name="Tabs" Margin="8,4,8,0" SelectionChanged="OnTab">
 
       <TabItem Header="{l:Tr tab.points}">
-        <DockPanel Margin="8,12,8,0">
-          <TextBlock x:Name="Summary" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,12"/>
-          <WrapPanel DockPanel.Dock="Bottom">
+        <Grid Margin="8,12,8,0">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <TextBlock x:Name="Summary" TextWrapping="Wrap" Margin="0,0,0,12"/>
+          <ContentControl x:Name="PointsHost" Focusable="False" Grid.Row="1"/>
+          <WrapPanel Grid.Row="2">
             <Button Style="{StaticResource Act}" Content="{l:Tr points.create}" Click="OnCreate"/>
             <WrapPanel x:Name="PointButtons">
               <Button Style="{StaticResource Act}" Content="{l:Tr points.restore}" Click="OnRestorePoint"/>
@@ -39,37 +41,38 @@
               <Button Style="{StaticResource Act}" Content="{l:Tr points.delete}" Click="OnDelete"/>
             </WrapPanel>
           </WrapPanel>
-          <ContentControl x:Name="PointsHost" Focusable="False"/>
-        </DockPanel>
+        </Grid>
       </TabItem>
 
       <TabItem Header="{l:Tr tab.files}">
-        <DockPanel Margin="8,12,8,0">
-          <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Grid Margin="8,12,8,0">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Grid Margin="0,0,0,8">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
-            <Label Content="{l:Tr files.point}" Target="{Binding ElementName=PointBox}" VerticalAlignment="Center"/>
+            <Label Content="{l:Tr files.point}" Target="{Binding ElementName=PointBox}" VerticalAlignment="Center" Margin="0,0,12,8"/>
             <ComboBox x:Name="PointBox" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,8,8" SelectionChanged="OnPointChosen" AutomationProperties.Name="{l:Tr files.point, Plain=True}"/>
-            <Label Grid.Row="1" Content="{l:Tr files.folder}" Target="{Binding ElementName=Folder}" VerticalAlignment="Center"/>
+            <Label Grid.Row="1" Content="{l:Tr files.folder}" Target="{Binding ElementName=Folder}" VerticalAlignment="Center" Margin="0,0,12,8"/>
             <TextBox x:Name="Folder" Grid.Row="1" Grid.Column="1" Margin="0,0,8,8" IsReadOnly="True" AutomationProperties.Name="{l:Tr files.folder, Plain=True}"/>
             <Button x:Name="Up" Grid.Row="1" Grid.Column="2" Style="{StaticResource Act}" Content="{l:Tr files.up}" Click="OnUp" HorizontalAlignment="Stretch"/>
-            <Label Grid.Row="2" Content="{l:Tr files.search}" Target="{Binding ElementName=SearchBox}" VerticalAlignment="Center"/>
+            <Label Grid.Row="2" Content="{l:Tr files.search}" Target="{Binding ElementName=SearchBox}" VerticalAlignment="Center" Margin="0,0,12,8"/>
             <TextBox x:Name="SearchBox" Grid.Row="2" Grid.Column="1" Margin="0,0,8,8" KeyDown="OnSearchKey" AutomationProperties.Name="{l:Tr files.search, Plain=True}"/>
             <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource Act}" Content="{l:Tr files.searchButton}" Click="OnSearch" HorizontalAlignment="Stretch"/>
           </Grid>
-          <WrapPanel DockPanel.Dock="Bottom">
+          <ContentControl x:Name="FilesHost" Focusable="False" Grid.Row="1"/>
+          <WrapPanel Grid.Row="2">
             <Button Style="{StaticResource Act}" Content="{l:Tr files.open}" Click="OnOpenFolder"/>
             <Button Style="{StaticResource Act}" Content="{l:Tr files.restore}" Click="OnRestoreFiles"/>
             <Button Style="{StaticResource Act}" Content="{l:Tr files.restoreTo}" Click="OnRestoreFilesTo"/>
             <Button Style="{StaticResource Act}" Content="{l:Tr files.history}" Click="OnHistory"/>
           </WrapPanel>
-          <ContentControl x:Name="FilesHost" Focusable="False"/>
-        </DockPanel>
+        </Grid>
       </TabItem>
 
       <TabItem Header="{l:Tr tab.log}">
-        <DockPanel Margin="8,12,8,0">
-          <WrapPanel DockPanel.Dock="Top">
+        <Grid Margin="8,12,8,0">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <WrapPanel>
             <Label Content="{l:Tr log.show}" Target="{Binding ElementName=LogKind}" VerticalAlignment="Center" Margin="0,0,0,8"/>
             <ComboBox x:Name="LogKind" MinWidth="220" Margin="4,0,16,8" SelectedIndex="0" SelectionChanged="OnLogKind" AutomationProperties.Name="{l:Tr log.show, Plain=True}">
               <ComboBoxItem Content="{l:Tr log.changes}"/><ComboBoxItem Content="{l:Tr log.operations}"/>
@@ -80,14 +83,14 @@
               <Button Style="{StaticResource Act}" Content="{l:Tr log.apply}" Click="OnFilter"/>
             </WrapPanel>
           </WrapPanel>
-          <Grid><ContentControl x:Name="ChangesHost" Focusable="False"/><ContentControl x:Name="OpsHost" Focusable="False" Visibility="Collapsed"/></Grid>
-        </DockPanel>
+          <Grid Grid.Row="1"><ContentControl x:Name="ChangesHost" Focusable="False"/><ContentControl x:Name="OpsHost" Focusable="False" Visibility="Collapsed"/></Grid>
+        </Grid>
       </TabItem>
 
       <TabItem Header="{l:Tr tab.settings}">
-        <DockPanel Margin="8,12,8,0">
-          <Button DockPanel.Dock="Bottom" Style="{StaticResource Act}" Content="{l:Tr set.save}" Click="OnSave" HorizontalAlignment="Left" Margin="0,8,0,8"/>
-          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <Grid Margin="8,12,8,0">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
             <StackPanel Margin="0,0,16,0">
               <Label Content="{l:Tr set.roots}" Target="{Binding ElementName=Roots}" Padding="0,0,0,6"/>
               <ListBox x:Name="Roots" Height="110" SelectionMode="Extended" AutomationProperties.Name="{l:Tr set.roots, Plain=True}"/>
@@ -130,7 +133,8 @@
               </Grid>
             </StackPanel>
           </ScrollViewer>
-        </DockPanel>
+          <Button Grid.Row="2" Style="{StaticResource Act}" Content="{l:Tr set.save}" Click="OnSave" HorizontalAlignment="Left" Margin="0,8,0,8"/>
+        </Grid>
       </TabItem>
     </TabControl>
   </DockPanel>
