@@ -183,6 +183,7 @@ final class SettingsPanel extends JPanel {
         boolean lang = !config.str("language").equals(m.get("language"));
         Ui.quick(main, "config.set", m, x -> {
             show(Data.of(x));
+            main.refresh();
             Ui.info(main, t("set.saved") + (lang ? "\n" + t("set.restartLang") : ""));
         });
     }

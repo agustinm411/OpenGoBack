@@ -18,10 +18,12 @@ public sealed class Api(string? dataDir)
 
     private readonly ConcurrentDictionary<long, CancellationTokenSource> _running = new();
 
-    public static Status GetStatus(Repository r) => new(Version, r.Dir, r.Platform.IsElevated, Daemon.IsRunning(r),
+    public static Status GetStatus(Repository r) => new(Version, r.Dir, r.Platform.IsElevated, Daemon.IsRunning(r), r.IsConfigured,
         (int)r.Db.Scalar("SELECT count(*) FROM snapshots"), r.StoreBytes(), SnapshotEngine.Space(r.Dir).Free,
         r.Db.Query("SELECT max(created) FROM snapshots", x => x.IsNull(0) ? (DateTime?)null : Repository.FromMs(x.Long(0)))[0],
         BootRecovery.Installed, r.LoadPending()?.Snapshot ?? 0);
+
+    public static string DaemonText(Status s) => I18n.T(!s.DaemonRunning ? "status.daemonOff" : s.Configured ? "status.daemonOn" : "status.daemonWaiting");
 
     private static JsonNode? J<T>(T v, JsonTypeInfo<T> t) => JsonSerializer.SerializeToNode(v, t);
 

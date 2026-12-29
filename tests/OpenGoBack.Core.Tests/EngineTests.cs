@@ -300,6 +300,15 @@ public sealed class EngineTests
     }
 
     [TestMethod]
+    public void DaemonWaitsUntilConfigured()
+    {
+        W("a", "1"); File.Delete(Path.Combine(_data, "config.json"));
+        using var stop = new CancellationTokenSource(1500);
+        new Daemon(_r).Run(stop.Token);
+        Assert.IsEmpty(_r.Snapshots());
+    }
+
+    [TestMethod]
     public void ScheduleRules()
     {
         var c = new Config { Schedule = "interval", IntervalMinutes = 60 };

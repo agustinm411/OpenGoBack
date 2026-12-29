@@ -21,7 +21,7 @@ In **Settings**, choose an option in **Create points automatically**: **Never**,
 
 A service does this. The **Restore points** tab says whether automatic protection is on.
 
-- Windows and Linux (whole computer): the installer turns the service on.
+- Windows and Linux (whole computer): the installer turns the service on. It starts creating points once you save the settings for the first time.
 - Linux, only your files: turn it on once with this command:
 
 ```bash

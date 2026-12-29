@@ -49,7 +49,7 @@ final class PointsPanel extends JPanel {
     void show(Data status, List<Data> points) {
         String s = points.isEmpty() ? t("status.empty")
             : t("status.summary", points.size(), I18n.date(status.str("lastSnapshotUtc")), I18n.size(status.num("storeBytes")), I18n.size(status.num("freeBytes")));
-        s += "\n" + t(status.bool("daemonRunning") ? "status.daemonOn" : "status.daemonOff");
+        s += "\n" + t(!status.bool("daemonRunning") ? "status.daemonOff" : status.bool("configured") ? "status.daemonOn" : "status.daemonWaiting");
         if (status.num("pendingBootRestore") > 0) s += "\n" + t("status.pending", status.num("pendingBootRestore"));
         summary.setText(s);
         summary.setCaretPosition(0);

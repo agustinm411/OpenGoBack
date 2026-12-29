@@ -211,7 +211,7 @@ internal static class Program
     internal static IEnumerable<string> StatusLines(Status s)
     {
         yield return s.Snapshots == 0 ? T("status.empty") : T("status.summary", s.Snapshots, Date(s.LastSnapshotUtc!.Value), Size(s.StoreBytes), Size(s.FreeBytes));
-        yield return T(s.DaemonRunning ? "status.daemonOn" : "status.daemonOff");
+        yield return Api.DaemonText(s);
         if (s.PendingBootRestore > 0) yield return T("status.pending", s.PendingBootRestore);
     }
 

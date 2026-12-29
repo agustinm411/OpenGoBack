@@ -96,6 +96,7 @@
   "status.summary": "Saved points: {0}. Latest: {1}. Using {2}; {3} free.",
   "status.empty": "There are no restore points yet. Create the first one with \"Create point\".",
   "status.daemonOn": "Automatic protection is on.",
+  "status.daemonWaiting": "Automatic protection is waiting: review the folders in Settings and save to turn it on.",
   "status.daemonOff": "Automatic protection is stopped: the service is not running.",
   "status.pending": "Point {0} will be restored on restart.",
   "col.id": "Number",

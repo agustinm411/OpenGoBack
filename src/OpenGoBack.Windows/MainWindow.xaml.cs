@@ -60,7 +60,7 @@ public partial class MainWindow : Window
         if (x == null) return;
         (_status, _snaps) = x;
         var s = _snaps.Count == 0 ? T("status.empty") : T("status.summary", _snaps.Count, Date(_status.LastSnapshotUtc!.Value), Size(_status.StoreBytes), Size(_status.FreeBytes));
-        s += "\n" + T(_status.DaemonRunning ? "status.daemonOn" : "status.daemonOff");
+        s += "\n" + Api.DaemonText(_status);
         if (_status.PendingBootRestore > 0) s += "\n" + T("status.pending", _status.PendingBootRestore);
         Summary.Text = s;
         PointButtons.IsEnabled = _snaps.Count > 0;
@@ -333,6 +333,7 @@ public partial class MainWindow : Window
         var saved = Dialogs.Run(this, Tr.PlainText("set.save"), (r, _, _) => { r.SaveConfig(c); return r.LoadConfig(); });
         if (saved == null) return;
         ShowConfig(saved);
+        Reload();
         Dialogs.Info(this, T("set.saved") + (lang ? "\n" + T("set.restartLang") : ""));
     }
 

@@ -96,6 +96,7 @@
   "status.summary": "Puntos guardados: {0}. Último: {1}. Usan {2}; quedan {3} libres.",
   "status.empty": "Aún no hay puntos de restauración. Crea el primero con \"Crear punto\".",
   "status.daemonOn": "Protección automática activa.",
+  "status.daemonWaiting": "Protección automática en espera: revisa las carpetas en Configuración y guarda para activarla.",
   "status.daemonOff": "Protección automática detenida: el servicio no está en ejecución.",
   "status.pending": "Al reiniciar se restaurará el punto {0}.",
   "col.id": "Número",

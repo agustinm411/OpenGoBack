@@ -32,7 +32,7 @@ public sealed record VerifyResult(int Objects, long Bytes, string[] Damaged, int
 public sealed record PruneResult(int Snapshots, long FreedBytes);
 public sealed record Progress(string Phase, string Path, long Done, long Total);
 
-public sealed record Status(string Version, string DataDir, bool Elevated, bool DaemonRunning, int Snapshots,
+public sealed record Status(string Version, string DataDir, bool Elevated, bool DaemonRunning, bool Configured, int Snapshots,
     long StoreBytes, long FreeBytes, DateTime? LastSnapshotUtc, bool BootRecovery, long PendingBootRestore);
 
 public sealed class RestoreOptions

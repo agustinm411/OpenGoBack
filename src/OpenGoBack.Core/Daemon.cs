@@ -106,6 +106,8 @@ public sealed class Daemon(Repository repo)
             {
                 try
                 {
+                    // Recién instalado no copia nada: la primera captura puede ocupar mucho espacio y la decide la persona.
+                    if (!repo.IsConfigured) { stop.WaitHandle.WaitOne(TimeSpan.FromSeconds(5)); continue; }
                     var c = repo.LoadConfig();
                     var key = c.Monitor + "|" + string.Join('|', c.Roots) + "|" + string.Join('|', c.Exclusions);
                     if (key != loaded)

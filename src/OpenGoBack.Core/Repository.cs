@@ -80,6 +80,9 @@ public sealed class Repository : IDisposable
 
     // ---- Configuración ----
 
+    /// <summary>La persona ya revisó y guardó la configuración.</summary>
+    public bool IsConfigured => File.Exists(ConfigFile);
+
     public Config LoadConfig()
     {
         if (!File.Exists(ConfigFile)) return Config.Default(Platform.IsElevated);

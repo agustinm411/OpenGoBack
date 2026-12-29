@@ -21,7 +21,7 @@ En **Configuración**, elige una opción en **Crear puntos automáticamente**: *
 
 Esto lo hace un servicio. La pestaña **Puntos de restauración** indica si la protección automática está activa.
 
-- Windows y Linux (todo el equipo): el instalador activa el servicio.
+- Windows y Linux (todo el equipo): el instalador activa el servicio. Empieza a crear puntos cuando guardas la configuración por primera vez.
 - Linux, solo tus archivos: actívalo una vez con este comando:
 
 ```bash
