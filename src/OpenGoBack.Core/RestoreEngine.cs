@@ -67,7 +67,8 @@ public sealed class RestoreEngine(Repository repo, PathMap? map = null)
             else if (live.Type == 'f' && !SameContent(w.Live(e.Path), live, e, ct)) Add(w, "replace", e);
             else if (live.Type == 'l' && live.Link != e.Meta.Link) Add(w, "replace", e);
             else if (!SameMeta(live, e.Meta)) Add(w, "meta", e);
-            if (e.Meta.Type == 'd') w.Dirs.Add(e);
+            // En otra carpeta, las superiores solo sirven de ubicación: pertenecen a quien restaura.
+            if (e.Meta.Type == 'd' && !(ancestor && target != null)) w.Dirs.Add(e);
         }
 
         if (o.Mirror && target == null)
