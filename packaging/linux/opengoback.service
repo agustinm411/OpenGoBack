@@ -1,0 +1,22 @@
+[Unit]
+Description=OpenGoBack: puntos de restauración automáticos
+Documentation=https://github.com/agustinm411/OpenGoBack
+After=local-fs.target
+RequiresMountsFor=/var/lib/opengoback
+
+[Service]
+ExecStart=/usr/lib/opengoback/opengoback daemon
+Restart=on-failure
+RestartSec=30
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+# Necesita leer y registrar todo el sistema: no se aísla el sistema de archivos.
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectKernelModules=yes
+ProtectClock=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=multi-user.target

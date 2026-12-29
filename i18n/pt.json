@@ -83,6 +83,7 @@
   "menu.exit": "&Sair",
   "menu.verify": "&Verificar os dados armazenados",
   "menu.prune": "&Excluir pontos antigos agora",
+  "menu.bootInstall": "&Instalar a recuperação na inicialização",
   "menu.bootCancel": "&Cancelar a restauração ao reiniciar",
   "menu.manual": "&Manual do usuário",
   "menu.about": "&Sobre o OpenGoBack",
@@ -136,7 +137,10 @@
   "restore.now": "&Restaurar agora",
   "restore.boot": "Restaurar ao re&iniciar",
   "restore.bootDone": "O ponto {0} será restaurado na próxima vez que você reiniciar o computador, antes de carregar o sistema.",
-  "restore.systemWarn": "Este ponto inclui arquivos do sistema. O mais seguro é restaurar ao reiniciar.",
+  "boot.installAsk": "Uma opção de recuperação será adicionada ao menu de inicialização. A inicialização normal não muda. Continuar?",
+  "boot.installed": "A recuperação na inicialização está instalada. Agora você pode escolher \"Restaurar ao reiniciar\".",
+  "op.bootInstall": "Recuperação na inicialização instalada",
+  "restore.systemWarn": "Este ponto inclui arquivos do sistema. O mais seguro é restaurar ao reiniciar (menu Ferramentas, se ainda não estiver instalada).",
   "restore.plan": "Alterações que serão feitas",
   "restore.planMore": "São mostrados os primeiros {0} de {1}.",
   "restore.done": "Restauração concluída. Restaurados: {0}. Excluídos: {1}.",
@@ -204,5 +208,5 @@
   "cli.unknown": "Comando ou opção inválida: {0}. Use \"opengoback help\".",
   "cli.missing": "Falta um dado: {0}.",
   "cli.confirm": "Isto altera seus arquivos. Repita o comando com --yes para fazê-lo.",
-  "cli.help": "Comandos:\n  status                     Estado geral\n  create [DESCRIÇÃO]         Cria um ponto de restauração\n  list                       Lista os pontos\n  files PONTO [PASTA]        Lista os arquivos de um ponto\n  search PONTO TEXTO         Busca arquivos por nome\n  history ARQUIVO            Versões salvas de um arquivo\n  diff PONTO1 PONTO2         Diferenças entre dois pontos\n  plan PONTO [CAMINHO...]    Mostra o que uma restauração mudaria\n  restore PONTO [CAMINHO...] Restaura tudo ou os caminhos indicados\n      --yes                  Confirma a restauração\n      --to PASTA             Restaura em outra pasta\n      --keep-new             Não exclui o que foi criado depois do ponto\n      --mirror               Com caminhos: exclui o que foi criado depois\n      --no-safety            Não cria antes um ponto de segurança\n  boot-restore PONTO         Restaura na próxima reinicialização\n  boot-cancel                Cancela a restauração ao reiniciar\n  pin PONTO | unpin PONTO    Protege ou desprotege um ponto\n  delete PONTO...            Exclui pontos\n  prune                      Aplica os limites de retenção\n  changes [TEXTO]            Registro de alterações em arquivos\n  log                        Atividade do OpenGoBack\n  verify                     Verifica os dados armazenados\n  config                     Mostra as configurações\n  config CHAVE VALOR...      Muda um valor (listas: vários valores)\n  daemon                     Executa o serviço\n  serve                      Protocolo JSON para interfaces\n  recovery --root PASTA      Recuperação com o sistema parado\nAdicione --json aos comandos de consulta para obter JSON."
+  "cli.help": "Comandos:\n  status                     Estado geral\n  create [DESCRIÇÃO]         Cria um ponto de restauração\n  list                       Lista os pontos\n  files PONTO [PASTA]        Lista os arquivos de um ponto\n  search PONTO TEXTO         Busca arquivos por nome\n  history ARQUIVO            Versões salvas de um arquivo\n  diff PONTO1 PONTO2         Diferenças entre dois pontos\n  plan PONTO [CAMINHO...]    Mostra o que uma restauração mudaria\n  restore PONTO [CAMINHO...] Restaura tudo ou os caminhos indicados\n      --yes                  Confirma a restauração\n      --to PASTA             Restaura em outra pasta\n      --keep-new             Não exclui o que foi criado depois do ponto\n      --mirror               Com caminhos: exclui o que foi criado depois\n      --no-safety            Não cria antes um ponto de segurança\n  boot-restore PONTO         Restaura na próxima reinicialização\n  boot-install               Instala a recuperação na inicialização\n  boot-cancel                Cancela a restauração ao reiniciar\n  pin PONTO | unpin PONTO    Protege ou desprotege um ponto\n  delete PONTO...            Exclui pontos\n  prune                      Aplica os limites de retenção\n  changes [TEXTO]            Registro de alterações em arquivos\n  log                        Atividade do OpenGoBack\n  verify                     Verifica os dados armazenados\n  config                     Mostra as configurações\n  config CHAVE VALOR...      Muda um valor (listas: vários valores)\n  daemon                     Executa o serviço\n  serve                      Protocolo JSON para interfaces\n  recovery --root PASTA      Recuperação com o sistema parado\nAdicione --json aos comandos de consulta para obter JSON."
 }

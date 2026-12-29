@@ -1,0 +1,43 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Instala o quita el entorno de recuperación en el arranque (Debian, Ubuntu y derivados con GRUB).
+set -eu
+dir=/boot/opengoback
+entry=/etc/grub.d/42_opengoback
+lib=/usr/lib/opengoback
+
+die() { echo "opengoback-boot: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || die "ejecuta este comando con sudo / run this command with sudo"
+
+case "${1:-}" in
+install)
+    command -v mkinitramfs >/dev/null || die "se necesita initramfs-tools / initramfs-tools is required"
+    command -v update-grub >/dev/null || die "se necesita GRUB / GRUB is required"
+    ver=${2:-$(uname -r)}
+    [ -e "/boot/vmlinuz-$ver" ] || die "no existe /boot/vmlinuz-$ver"
+    conf=$(mktemp -d)
+    trap 'rm -rf "$conf"' EXIT
+    # Parte de la configuración del equipo (cifrado, LVM, teclado) y agrega el módulo propio.
+    cp -a /etc/initramfs-tools/. "$conf/"
+    mkdir -p "$conf/hooks" "$conf/scripts/local-bottom"
+    cp "$lib/initramfs/hook" "$conf/hooks/opengoback"
+    cp "$lib/initramfs/recovery" "$conf/scripts/local-bottom/opengoback"
+    chmod 755 "$conf/hooks/opengoback" "$conf/scripts/local-bottom/opengoback"
+    mkdir -p "$conf/conf.d"
+    printf 'MODULES=most\nBUSYBOX=y\nRESUME=none\n' > "$conf/conf.d/zz-opengoback"
+    # Imagen propia: no toca la del arranque normal ni depende de futuras actualizaciones del kernel.
+    mkdir -p "$dir"
+    mkinitramfs -d "$conf" -o "$dir/initrd.new" "$ver"
+    cp "/boot/vmlinuz-$ver" "$dir/vmlinuz.new"
+    mv "$dir/initrd.new" "$dir/initrd.img"
+    mv "$dir/vmlinuz.new" "$dir/vmlinuz"
+    install -m 755 "$lib/grub-entry" "$entry"
+    update-grub
+    ;;
+remove)
+    rm -f "$entry" "$dir/vmlinuz" "$dir/initrd.img" "$dir/initrd.new" "$dir/vmlinuz.new"
+    [ ! -d "$dir" ] || rmdir "$dir"
+    ! command -v update-grub >/dev/null || update-grub
+    ;;
+*) echo "Uso / Usage: opengoback-boot install [KERNEL] | remove"; exit 2 ;;
+esac

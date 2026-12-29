@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>OpenGoBack</vendor>
+  <icon_name>opengoback</icon_name>
+  <action id="org.opengoback.manage">
+    <description>Manage restore points of the whole computer</description>
+    <description xml:lang="es">Administrar los puntos de restauración de todo el equipo</description>
+    <description xml:lang="pt">Administrar os pontos de restauração de todo o computador</description>
+    <message>Authentication is required to manage restore points of the whole computer</message>
+    <message xml:lang="es">Se necesita tu contraseña para administrar los puntos de restauración de todo el equipo</message>
+    <message xml:lang="pt">É necessária a senha para administrar os pontos de restauração de todo o computador</message>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/opengoback/opengoback</annotate>
+  </action>
+</policyconfig>

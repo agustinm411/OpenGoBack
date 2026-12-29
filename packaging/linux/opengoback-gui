@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Carga el puente con AT-SPI para que Orca pueda leer la interfaz.
+cp=/usr/lib/opengoback/opengoback-gui.jar
+atk=/usr/share/java/java-atk-wrapper.jar
+if [ -e "$atk" ]; then
+    set -- -Djavax.accessibility.assistive_technologies=org.GNOME.Accessibility.AtkWrapper \
+        "-Djava.library.path=$(echo /usr/lib/*/jni | tr ' ' ':')" -cp "$cp:$atk" opengoback.gui.App "$@"
+else
+    set -- -cp "$cp" opengoback.gui.App "$@"
+fi
+exec java "$@"

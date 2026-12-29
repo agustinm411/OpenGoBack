@@ -153,6 +153,7 @@ internal static class Program
                 BootRecovery.Schedule(r, new PendingBoot { Snapshot = Id(0), Mirror = !o.KeepNew, Safety = !o.NoSafety });
                 Console.WriteLine(T("restore.bootDone", a[0]));
                 return 0;
+            case "boot-install": BootRecovery.Install(r); Console.WriteLine(T("boot.installed")); return 0;
             case "boot-cancel": BootRecovery.Cancel(r); return 0;
             case "pin" or "unpin": r.UpdateSnapshot(Id(0), r.GetSnapshot(Id(0)).Label, cmd == "pin"); return 0;
             case "delete" or "prune":

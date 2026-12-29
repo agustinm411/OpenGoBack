@@ -59,6 +59,7 @@ public sealed class Api(string? dataDir)
             case "boot.schedule":
                 BootRecovery.Schedule(r, new PendingBoot { Snapshot = L("snapshot"), Mirror = p["mirror"]?.GetValue<bool>() ?? true });
                 return J(GetStatus(r), g.Status);
+            case "boot.install": BootRecovery.Install(r); return J(GetStatus(r), g.Status);
             case "boot.cancel": BootRecovery.Cancel(r); return J(GetStatus(r), g.Status);
             default: throw new OgbException("method", method);
         }

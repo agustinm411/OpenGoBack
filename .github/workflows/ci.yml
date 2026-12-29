@@ -1,0 +1,52 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: maven }
+      - run: sudo apt-get update && sudo apt-get install -y pandoc shellcheck
+      - run: shellcheck -x -e SC1091,SC3043,SC2154 packaging/build-docs.sh packaging/linux/build-deb.sh packaging/linux/opengoback-boot packaging/linux/opengoback-gui packaging/linux/grub-entry packaging/linux/initramfs/*
+      - run: dotnet test tests/OpenGoBack.Core.Tests
+      - run: packaging/linux/build-deb.sh
+      - name: Instala el paquete y prueba el servicio
+        run: |
+          sudo apt-get install -y ./dist/*.deb
+          sleep 3
+          systemctl is-active opengoback
+          mkdir -p ~/prueba && echo uno > ~/prueba/a
+          opengoback config roots ~/prueba && opengoback create CI
+          echo dos > ~/prueba/a && opengoback restore 1 --yes && grep -x uno ~/prueba/a
+      - uses: actions/upload-artifact@v4
+        with: { name: linux-deb, path: dist/*.deb }
+      - uses: actions/upload-artifact@v4
+        with: { name: docs, path: dist/docs }
+  windows:
+    needs: linux
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet test tests/OpenGoBack.Core.Tests
+      - uses: actions/download-artifact@v4
+        with: { name: docs, path: dist/docs }
+      - run: choco install innosetup -y --no-progress
+      - run: packaging/windows/build.ps1
+      - run: packaging/windows/smoke.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: "dist/*.exe\ndist/capturas" }

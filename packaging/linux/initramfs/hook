@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Copia OpenGoBack en la imagen de recuperación.
+[ "$1" = prereqs ] && exit 0
+. /usr/share/initramfs-tools/hook-functions
+copy_exec /usr/lib/opengoback/opengoback /bin/opengoback
+# Bibliotecas que .NET carga por nombre: ldd no las muestra.
+for name in libsqlite3.so.0 libssl.so.3 libcrypto.so.3; do
+    file=$(ldconfig -p | awk -v n="$name" '$1 == n { print $NF; exit }')
+    [ -n "$file" ] || { echo "OpenGoBack: falta $name" >&2; exit 1; }
+    copy_exec "$file"
+done
+# Hora local para mostrar las fechas de los puntos.
+[ -e /etc/localtime ] && mkdir -p "$DESTDIR/etc" && cp -L /etc/localtime "$DESTDIR/etc/localtime"
+exit 0

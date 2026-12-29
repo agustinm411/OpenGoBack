@@ -127,6 +127,7 @@ public sealed class RestoreEngine(Repository repo, PathMap? map = null)
                     if (m == null || m.Type == 'o') continue;
                     if (m.Type == 'd')
                     {
+                        if (OperatingSystem.IsLinux() && PathRules.Name(p) == "lost+found") continue; // lo administra fsck
                         // Un disco montado después de la instantánea no se vacía.
                         if (m.Device != dev && !parents.Contains(p)) continue;
                         stack.Push((p, m.Device));

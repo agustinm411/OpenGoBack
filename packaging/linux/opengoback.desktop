@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=OpenGoBack
+GenericName=System restore
+GenericName[es]=Restauración del sistema
+GenericName[pt]=Restauração do sistema
+Comment=Take your files or your computer back to an earlier point
+Comment[es]=Vuelve tus archivos o tu equipo a un punto anterior
+Comment[pt]=Volte seus arquivos ou seu computador a um ponto anterior
+Exec=opengoback-gui
+Icon=opengoback
+Terminal=false
+Categories=System;Utility;Archiving;
+Keywords=backup;restore;snapshot;respaldo;restaurar;recuperar;
+StartupWMClass=opengoback-gui-App
+Actions=system;
+
+[Desktop Action system]
+Name=Manage the whole computer
+Name[es]=Administrar todo el equipo
+Name[pt]=Administrar todo o computador
+Exec=opengoback-gui --system

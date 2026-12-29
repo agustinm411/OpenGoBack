@@ -83,6 +83,7 @@
   "menu.exit": "E&xit",
   "menu.verify": "&Verify stored data",
   "menu.prune": "&Delete old points now",
+  "menu.bootInstall": "&Install boot recovery",
   "menu.bootCancel": "&Cancel restore on restart",
   "menu.manual": "&User manual",
   "menu.about": "&About OpenGoBack",
@@ -136,7 +137,10 @@
   "restore.now": "&Restore now",
   "restore.boot": "Restore on r&estart",
   "restore.bootDone": "Point {0} will be restored the next time you restart the computer, before the system loads.",
-  "restore.systemWarn": "This point includes system files. Restoring on restart is the safest option.",
+  "boot.installAsk": "A recovery option will be added to the boot menu. Normal startup does not change. Continue?",
+  "boot.installed": "Boot recovery is installed. You can now choose \"Restore on restart\".",
+  "op.bootInstall": "Boot recovery installed",
+  "restore.systemWarn": "This point includes system files. Restoring on restart is the safest option (Tools menu, if it is not installed yet).",
   "restore.plan": "Changes to be made",
   "restore.planMore": "Showing the first {0} of {1}.",
   "restore.done": "Restore finished. Restored: {0}. Deleted: {1}.",
@@ -204,5 +208,5 @@
   "cli.unknown": "Invalid command or option: {0}. Use \"opengoback help\".",
   "cli.missing": "Missing value: {0}.",
   "cli.confirm": "This changes your files. Repeat the command with --yes to do it.",
-  "cli.help": "Commands:\n  status                     General status\n  create [DESCRIPTION]       Create a restore point\n  list                       List the points\n  files POINT [FOLDER]       List the files in a point\n  search POINT TEXT          Search files by name\n  history FILE               Stored versions of a file\n  diff POINT1 POINT2         Differences between two points\n  plan POINT [PATH...]       Show what a restore would change\n  restore POINT [PATH...]    Restore everything or the given paths\n      --yes                  Confirm the restore\n      --to FOLDER            Restore to another folder\n      --keep-new             Keep anything created after the point\n      --mirror               With paths: delete anything created later\n      --no-safety            Do not create a safety point first\n  boot-restore POINT         Restore on the next restart\n  boot-cancel                Cancel the restore on restart\n  pin POINT | unpin POINT    Protect or unprotect a point\n  delete POINT...            Delete points\n  prune                      Apply the retention limits\n  changes [TEXT]             File change log\n  log                        OpenGoBack activity\n  verify                     Verify the stored data\n  config                     Show the settings\n  config KEY VALUE...        Change a value (lists: several values)\n  daemon                     Run the service\n  serve                      JSON protocol for interfaces\n  recovery --root FOLDER     Recovery while the system is stopped\nAdd --json to query commands to get JSON."
+  "cli.help": "Commands:\n  status                     General status\n  create [DESCRIPTION]       Create a restore point\n  list                       List the points\n  files POINT [FOLDER]       List the files in a point\n  search POINT TEXT          Search files by name\n  history FILE               Stored versions of a file\n  diff POINT1 POINT2         Differences between two points\n  plan POINT [PATH...]       Show what a restore would change\n  restore POINT [PATH...]    Restore everything or the given paths\n      --yes                  Confirm the restore\n      --to FOLDER            Restore to another folder\n      --keep-new             Keep anything created after the point\n      --mirror               With paths: delete anything created later\n      --no-safety            Do not create a safety point first\n  boot-restore POINT         Restore on the next restart\n  boot-install               Install boot recovery\n  boot-cancel                Cancel the restore on restart\n  pin POINT | unpin POINT    Protect or unprotect a point\n  delete POINT...            Delete points\n  prune                      Apply the retention limits\n  changes [TEXT]             File change log\n  log                        OpenGoBack activity\n  verify                     Verify the stored data\n  config                     Show the settings\n  config KEY VALUE...        Change a value (lists: several values)\n  daemon                     Run the service\n  serve                      JSON protocol for interfaces\n  recovery --root FOLDER     Recovery while the system is stopped\nAdd --json to query commands to get JSON."
 }

@@ -66,6 +66,10 @@ final class MainFrame extends JFrame {
             refresh();
             Ui.info(this, t("points.deleted", Data.of(r).num("snapshots"), I18n.size(Data.of(r).num("freedBytes"))));
         })));
+        tools.addSeparator();
+        tools.add(Ui.item("menu.bootInstall", null, () -> {
+            if (Ui.ask(this, t("boot.installAsk"), "ok")) Ui.run(this, t("menu.bootInstall"), "boot.install", Map.of(), r -> { refresh(); Ui.info(this, t("boot.installed")); });
+        }));
         tools.add(Ui.item("menu.bootCancel", null, () -> Ui.quick(this, "boot.cancel", Map.of(), r -> refresh())));
         help.add(Ui.item("menu.manual", KeyStroke.getKeyStroke(KeyEvent.VK_F1, 0), () -> App.openManual(this)));
         help.add(Ui.item("menu.about", null, () -> Ui.info(this, t("about.text", status.str("version"), status.str("dataDir")))));

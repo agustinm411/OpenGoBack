@@ -100,7 +100,7 @@ public sealed class Config
             Roots = elevated ? ["/etc", "/home"] : [home],
             Exclusions =
             [
-                "/proc", "/sys", "/dev", "/run", "/tmp", "/var/tmp", "/mnt", "/media", "/lost+found", "/swapfile", "/swap.img",
+                "/proc", "/sys", "/dev", "/run", "/tmp", "/var/tmp", "/mnt", "/media", "lost+found", "/swapfile", "/swap.img",
                 "/boot/opengoback", "/boot/grub/grubenv", ".cache", ".Trash-*", "/home/*/.local/share/Trash", "node_modules",
             ],
         };

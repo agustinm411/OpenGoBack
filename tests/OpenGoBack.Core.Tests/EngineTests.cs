@@ -398,6 +398,15 @@ public sealed class EngineTests
     }
 
     [TestMethod]
+    public void LostAndFoundIsNeverDeleted()
+    {
+        LinuxOnly();
+        W("a", "1"); var s = Snap(); Directory.CreateDirectory(P("lost+found"));
+        Restore(s.Id, safety: false);
+        Assert.IsTrue(Directory.Exists(P("lost+found")));
+    }
+
+    [TestMethod]
     public void StoreIsPrivate()
     {
         LinuxOnly();

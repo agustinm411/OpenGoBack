@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Entrada de GRUB para la recuperación de OpenGoBack. La instala opengoback-boot.
+set -e
+. /usr/share/grub/grub-mkconfig_lib
+dir=/boot/opengoback
+[ -e "$dir/vmlinuz" ] && [ -e "$dir/initrd.img" ] || exit 0
+
+rel=$(make_system_path_relative_to_its_root "$dir")
+case "$GRUB_DEVICE" in
+    /dev/mapper/*) root=$GRUB_DEVICE ;;
+    *) root=${GRUB_DEVICE_UUID:+UUID=$GRUB_DEVICE_UUID}; root=${root:-$GRUB_DEVICE} ;;
+esac
+extra=$GRUB_CMDLINE_LINUX
+if [ "$(stat -f -c %T /)" = btrfs ]; then
+    sub=$(make_system_path_relative_to_its_root / | sed 's,^/,,')
+    [ -z "$sub" ] || extra="rootflags=subvol=$sub $extra"
+fi
+echo "menuentry 'OpenGoBack: recuperar el sistema / system recovery' --class recovery --id opengoback-recovery {"
+echo "	insmod gzio"
+prepare_grub_to_access_device "$(grub-probe --target=device "$dir")" | sed 's/^/	/'
+echo "	linux $rel/vmlinuz root=$root ro opengoback.recovery $extra"
+echo "	initrd $rel/initrd.img"
+echo "}"

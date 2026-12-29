@@ -28,6 +28,17 @@ public static class BootRecovery
         repo.Log("bootSchedule", p.Snapshot.ToString(), true);
     }
 
+    /// <summary>Agrega el entorno de recuperación al menú de arranque, sin cambiar el arranque normal.</summary>
+    public static void Install(Repository repo)
+    {
+        if (!repo.Platform.IsElevated) throw new OgbException("elevation");
+        if (OperatingSystem.IsWindows())
+            Run(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"), "-NoProfile", "-NonInteractive",
+                "-ExecutionPolicy", "Bypass", "-File", Path.Combine(AppContext.BaseDirectory, "recovery", "install-recovery.ps1"));
+        else Run("/usr/sbin/opengoback-boot", "install");
+        repo.Log("bootInstall", "", true);
+    }
+
     public static void Cancel(Repository repo)
     {
         if (repo.LoadPending() == null) return;
