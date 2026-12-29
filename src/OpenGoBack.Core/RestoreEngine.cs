@@ -202,8 +202,10 @@ public sealed class RestoreEngine(Repository repo, PathMap? map = null)
                 if (SnapshotEngine.IsDiskFull(e)) break;
             }
         }
-        // Permisos y fechas de carpetas al final, desde las más profundas.
-        foreach (var d in w.Dirs.OrderByDescending(d => PathRules.Depth(d.Path)))
+        // Permisos y fechas al final, desde las más profundas y solo en carpetas que esta restauración tocó.
+        var touched = w.Items.SelectMany(i => new[] { i.Item.Path, PathRules.Parent(i.Item.Path) }).ToHashSet(PathRules.Comparer);
+        bool IsDrive(string p) => OperatingSystem.IsWindows() && PathRules.Parent(p).Length == 0;
+        foreach (var d in w.Dirs.Where(d => touched.Contains(d.Path) && !IsDrive(d.Path)).OrderByDescending(d => PathRules.Depth(d.Path)))
         {
             try { if (_os.Stat(w.Live(d.Path)) is { Type: 'd' }) Warn(errors, _os.Apply(w.Live(d.Path), d.Meta)); }
             catch (Exception e) when (SnapshotEngine.IsIo(e)) { errors.Add(d.Path + ": " + e.Message); }

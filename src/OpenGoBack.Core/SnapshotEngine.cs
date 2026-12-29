@@ -131,16 +131,20 @@ public sealed class SnapshotEngine(Repository repo, PathMap? map = null)
         return m;
     }
 
+    /// <summary>Windows no entrega atributos de la raíz de una copia VSS: se leen de la unidad real.</summary>
+    private FileMeta? StatRoot(string path, Scan s) =>
+        _os.Stat(OperatingSystem.IsWindows() && PathRules.Parent(path).Length == 0 ? _map.Live(path) : s.Read.Live(path));
+
     private void ScanRoot(string root, Scan s)
     {
         FileMeta? meta;
-        try { meta = _os.Stat(s.Read.Live(root)); }
+        try { meta = StatRoot(root, s); }
         catch (Exception e) when (IsIo(e)) { Skip(s, root, e.Message); return; }
         // Una raíz ausente suele ser un disco sin montar: no se interpreta como borrado masivo.
         if (meta == null) { Skip(s, root, I18n.T("skip.missing")); return; }
         // Las carpetas superiores de la raíz se guardan para poder recrearlas con sus permisos.
         for (var p = PathRules.Parent(root); p.Length > 0 && !s.Seen.Contains(p); p = PathRules.Parent(p))
-            if (_os.Stat(s.Read.Live(p)) is { Type: 'd' } pm) Record(p, pm, s);
+            if (StatRoot(p, s) is { Type: 'd' } pm) Record(p, pm, s);
 
         var stack = new Stack<(string Path, FileMeta Meta)>();
         stack.Push((root, meta));
